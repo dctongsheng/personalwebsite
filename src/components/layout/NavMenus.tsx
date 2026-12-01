@@ -131,6 +131,7 @@ function MomentsPage({ armed }: { armed: boolean }) {
 function WorksPage({ armed }: { armed: boolean }) {
   const { t } = useTranslation();
   const locale = useLocale();
+  const introduction = descriptionIn(useSiteConfig(), 'works', locale) ?? t('works.subtitle');
   // 選單展開了才抓；後端沒拿到的那幾件用最後量到的數據，跟作品頁同一個做法
   const entries = useWorkEntries(armed);
   const live = useWorkStats(entries, armed);
@@ -140,7 +141,7 @@ function WorksPage({ armed }: { armed: boolean }) {
     .slice(0, 3);
   return (
     <Page
-      lead={<p>{t('works.subtitle')}</p>}
+      lead={<p>{introduction}</p>}
       all={{ to: '/portfolio', label: t('siteNav.allWorks', { count: entries.length }) }}
     >
       {works.map((w, i) => (

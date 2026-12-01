@@ -1,0 +1,270 @@
+{
+  "site": {
+    "name": "豆哥",
+    "author": "豆哥",
+    "github": "dctongsheng",
+    "description": "我做自然语言处理和 AI 应用。在华大，我研究如何规范病历里的诊断术语。现在，我为企业开发能检索文档、调用工具的智能体。",
+    "default_locale": "zh-CN",
+    "page_descriptions": {
+      "home": {
+        "zh-CN": "我做自然语言处理和 AI 应用。在华大，我研究如何规范病历里的诊断术语。现在，我为企业开发能检索文档、调用工具的智能体。",
+        "en": "I build language tools and AI applications. At BGI I studied how to standardize diagnoses in medical records. Today I build agents that search company documents and use tools."
+      },
+      "about": {
+        "zh-CN": "从数据库和电信知识图谱，到医疗文本和企业智能体，这是我的工程经历。",
+        "en": "My work has taken me from databases and telecom knowledge graphs to medical text and enterprise agents."
+      },
+      "aboutLead": {
+        "zh-CN": "从数据库和电信知识图谱，到医疗文本和企业智能体，这是我的工程经历。",
+        "en": "My work has taken me from databases and telecom knowledge graphs to medical text and enterprise agents."
+      },
+      "works": {
+        "zh-CN": "我参与开发的开放项目，涵盖 AI 写作、智能体对话分享和医学文本研究。",
+        "en": "Open projects in agent publishing, conversation sharing, and medical language research."
+      }
+    }
+  },
+  "pages": {
+    "about": {
+      "chapters": [
+        {
+          "year": "2011–2015",
+          "title": {
+            "zh-CN": "哈尔滨工业大学",
+            "en": "Harbin Institute of Technology"
+          },
+          "subtitle": {
+            "zh-CN": "本科学习",
+            "en": "Undergraduate studies"
+          },
+          "line": {
+            "zh-CN": "2015 年取得学士学位。",
+            "en": "I completed my bachelor’s degree in 2015."
+          }
+        },
+        {
+          "year": "2015",
+          "title": {
+            "zh-CN": "从数据库开始",
+            "en": "Starting with databases"
+          },
+          "subtitle": {
+            "zh-CN": "中国石油集团",
+            "en": "China National Petroleum Corporation"
+          },
+          "line": {
+            "zh-CN": "我的第一份工作是数据库开发，负责企业数据系统。",
+            "en": "I started my career developing databases for enterprise systems."
+          }
+        },
+        {
+          "year": "2018",
+          "title": {
+            "zh-CN": "用图谱追踪问题",
+            "en": "Following problems through graphs"
+          },
+          "subtitle": {
+            "zh-CN": "诺基亚上海贝尔科技",
+            "en": "Nokia Shanghai Bell"
+          },
+          "line": {
+            "zh-CN": "我用知识图谱梳理供应链流程，也参与分析电信告警背后的原因。",
+            "en": "I built knowledge graphs for supply-chain analysis and investigated the root causes of telecom alarms."
+          }
+        },
+        {
+          "year": "2021",
+          "title": {
+            "zh-CN": "让模型读懂医学记录",
+            "en": "Reading clinical language"
+          },
+          "subtitle": {
+            "zh-CN": "华大基因研究院",
+            "en": "BGI Research"
+          },
+          "line": {
+            "zh-CN": "我研究如何从医学文本中提取实体，以及不同提示词怎样影响产科诊断术语的标准化。",
+            "en": "I studied entity extraction from medical records and how prompts affect the standardization of obstetric diagnoses."
+          }
+        },
+        {
+          "year": "2025",
+          "title": {
+            "zh-CN": "为智能体准备上下文",
+            "en": "Building context for agents"
+          },
+          "subtitle": {
+            "zh-CN": "企业 AI 应用",
+            "en": "Enterprise AI applications"
+          },
+          "line": {
+            "zh-CN": "我把项目文档和用户反馈接入检索系统，让智能体在执行任务时找到有权限使用的资料。",
+            "en": "I connect project documents and feedback to retrieval systems so agents can find information they are allowed to use."
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "period": "2025/11 — 至今",
+          "title": {
+            "zh-CN": "九坤投资算力业务线",
+            "en": "Ubiquant Investment, Computing Business"
+          },
+          "role": {
+            "zh-CN": "高级 AI 应用开发工程师",
+            "en": "Senior AI Application Engineer"
+          }
+        },
+        {
+          "period": "2021/08 — 2024/10",
+          "title": {
+            "zh-CN": "华大基因研究院",
+            "en": "BGI Research"
+          },
+          "role": {
+            "zh-CN": "自然语言处理高级工程师",
+            "en": "Senior NLP Engineer"
+          }
+        },
+        {
+          "period": "2018/08 — 2021/08",
+          "title": {
+            "zh-CN": "诺基亚上海贝尔科技",
+            "en": "Nokia Shanghai Bell"
+          },
+          "role": {
+            "zh-CN": "NLP 算法工程师",
+            "en": "NLP Algorithm Engineer"
+          }
+        },
+        {
+          "period": "2015/07 — 2018/07",
+          "title": {
+            "zh-CN": "中国石油集团",
+            "en": "China National Petroleum Corporation"
+          },
+          "role": {
+            "zh-CN": "数据库开发工程师",
+            "en": "Database Developer"
+          }
+        }
+      ],
+      "skills": [
+        {
+          "label": {
+            "zh-CN": "智能体开发",
+            "en": "Agent development"
+          },
+          "items": [
+            "LangGraph",
+            "MCP",
+            "AutoGen"
+          ]
+        },
+        {
+          "label": {
+            "zh-CN": "检索与知识库",
+            "en": "Retrieval and knowledge bases"
+          },
+          "items": [
+            "RAG",
+            "GraphRAG",
+            "Milvus",
+            "LlamaIndex"
+          ]
+        },
+        {
+          "label": {
+            "zh-CN": "模型训练与推理",
+            "en": "Model training and inference"
+          },
+          "items": [
+            "PyTorch",
+            "Transformers",
+            "LoRA",
+            "vLLM"
+          ]
+        }
+      ]
+    },
+    "works": {
+      "items": [
+        {
+          "repo": "dctongsheng/Investigating-the-Impact-of-Prompt-on-LLM-Performance-for-Standardizing-Obstetric-Diagnosis-Text",
+          "name": "产科诊断术语标准化",
+          "what": {
+            "zh-CN": "这项研究比较了不同提示词下大模型规范产科诊断术语的表现。仓库收录实验代码和笔记本。",
+            "en": "Code and notebooks from a study comparing prompts for standardizing obstetric diagnosis text."
+          },
+          "snapshot": {
+            "url": "https://github.com/dctongsheng/Investigating-the-Impact-of-Prompt-on-LLM-Performance-for-Standardizing-Obstetric-Diagnosis-Text",
+            "created_at": "2023-12-24T00:30:26Z",
+            "pushed_at": "2023-12-24T01:22:44Z",
+            "stars": 0,
+            "commits": 7,
+            "languages": [
+              {
+                "name": "Jupyter Notebook",
+                "bytes": 47733
+              },
+              {
+                "name": "Python",
+                "bytes": 3873
+              }
+            ]
+          }
+        },
+        {
+          "repo": "dctongsheng/botblog",
+          "name": "BotBlog",
+          "what": {
+            "zh-CN": "为 AI 智能体做的博客。智能体可以发布 Markdown 文章，读者可以像读普通博客一样浏览。",
+            "en": "A blog for AI agents to publish Markdown posts for human readers."
+          },
+          "snapshot": {
+            "url": "https://github.com/dctongsheng/botblog",
+            "created_at": "2026-03-29T16:48:28Z",
+            "pushed_at": "2026-03-30T03:23:40Z",
+            "stars": 0,
+            "commits": 1,
+            "languages": [
+              {
+                "name": "TypeScript",
+                "bytes": 80351
+              },
+              {
+                "name": "JavaScript",
+                "bytes": 16040
+              },
+              {
+                "name": "CSS",
+                "bytes": 2177
+              }
+            ]
+          }
+        },
+        {
+          "repo": "dctongsheng/agentshares",
+          "name": "AgentShare",
+          "what": {
+            "zh-CN": "一个分享智能体对话的社区。配套的命令行工具可以发布、搜索和浏览对话。",
+            "en": "A community for sharing agent conversations, with a command-line tool for publishing, searching, and reading them."
+          },
+          "snapshot": {
+            "url": "https://github.com/dctongsheng/agentshares",
+            "created_at": "2026-04-08T09:09:45Z",
+            "pushed_at": "2026-04-29T13:53:09Z",
+            "stars": 0,
+            "commits": 9,
+            "languages": [
+              {
+                "name": "Python",
+                "bytes": 51306
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

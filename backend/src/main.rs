@@ -122,6 +122,9 @@ async fn run() -> anyhow::Result<()> {
     handlers::site_config::load_or_seed(&pool)
         .await
         .map_err(|e| anyhow::anyhow!("couldn't load site settings: {e:?}"))?;
+    handlers::site_config::seed_personal_site(&pool)
+        .await
+        .map_err(|e| anyhow::anyhow!("couldn't initialize the personal site: {e:?}"))?;
     // 已經有設定、還沒有簽名的站：SITE_SIGNATURE_FILE 有給就讀一次（見 handlers/signature.rs）
     handlers::site_config::seed_signature(&pool)
         .await

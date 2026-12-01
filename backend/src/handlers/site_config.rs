@@ -288,6 +288,44 @@ async fn reload(pool: &SqlitePool) -> Result<SiteSettings, AppError> {
     Ok(s)
 }
 
+/// 這個個人站的公開資料只匯入一次；後續修改與清空都以後台為準。
+pub async fn seed_personal_site(pool: &SqlitePool) -> Result<(), AppError> {
+    const PROFILE: &str = include_str!("../../assets/personal-site.json");
+    let mut tx = pool.begin().await?;
+    let inserted = sqlx::query(
+        "INSERT OR IGNORE INTO site_settings (key, value)
+         SELECT 'personal_profile_seeded', 'true' FROM site_settings
+         WHERE key = 'site' AND json_extract(value, '$.name') IN ('My Site', json_extract(?1, '$.site.name'))
+         AND coalesce(json_extract(value, '$.author'), '') IN ('', 'My Site', json_extract(?1, '$.site.author'))
+         AND coalesce(json_extract(value, '$.github'), '') IN ('', json_extract(?1, '$.site.github'))",
+    )
+    .bind(PROFILE)
+    .execute(&mut *tx)
+    .await?
+    .rows_affected() > 0;
+    if inserted {
+        sqlx::query(
+            "UPDATE site_settings SET value = json_patch(value, json_extract(?, '$.site')),
+             updated_at = datetime('now') WHERE key = 'site'",
+        )
+        .bind(PROFILE)
+        .execute(&mut *tx)
+        .await?;
+        sqlx::query(
+            "INSERT OR IGNORE INTO page_content (key, value)
+             SELECT key, value FROM json_each(?, '$.pages')",
+        )
+        .bind(PROFILE)
+        .execute(&mut *tx)
+        .await?;
+    }
+    tx.commit().await?;
+    if inserted {
+        reload(pool).await?;
+    }
+    Ok(())
+}
+
 /// `GET /api/site/config` 的回應：資料庫那份加上部署層的網址
 #[derive(Debug, Serialize, specta::Type, utoipa::ToSchema)]
 pub struct SiteConfig {

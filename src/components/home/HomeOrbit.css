@@ -15,6 +15,59 @@
   pointer-events: none;
 }
 
+.horbit-intro {
+  position: absolute;
+  inset-inline-start: clamp(1.5rem, 5vw, 5rem);
+  bottom: max(6svh, var(--space-6));
+  max-width: min(24rem, 33vw);
+  pointer-events: none;
+}
+
+.horbit-intro h1 {
+  margin: 0 0 var(--space-2);
+  font: 500 clamp(1.5rem, 2.5vw, 2.5rem) / 1.25 var(--serif);
+  color: var(--ink);
+}
+
+.horbit-intro p {
+  margin: 0;
+  font-size: var(--fs-14);
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 768px) {
+  .horbit-intro {
+    max-width: min(22rem, calc(100% - 3rem));
+    bottom: max(4svh, env(safe-area-inset-bottom));
+  }
+}
+
+.horbit.is-flat:has(.horbit-intro) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-8);
+  height: auto;
+  min-height: 100svh;
+  padding: var(--space-20) var(--space-6) var(--space-8);
+}
+
+.horbit.is-flat .horbit-intro {
+  position: static;
+  width: min(100%, 28rem);
+  max-width: none;
+  margin-inline: auto;
+}
+
+.horbit.is-flat .horbit-intro + .horbit-labels {
+  position: static;
+  justify-content: start;
+  width: min(100%, 28rem);
+  margin-inline: auto;
+  padding: 0;
+}
+
 /* 位置每幀由 JS 寫進 transform；透明度也是 JS 給，這裡只負責淡入淡出的速度 */
 .horbit-label {
   position: absolute;
@@ -103,6 +156,10 @@
   transition:
     opacity var(--dur-300) ease,
     color var(--dur-200) ease;
+}
+
+.horbit-tag:lang(zh) {
+  font-size: var(--fs-12);
 }
 
 .horbit-tag.is-on {

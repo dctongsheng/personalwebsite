@@ -86,6 +86,14 @@
   line-height: var(--lh-110);
 }
 
+.af-intro {
+  max-width: min(32rem, 82vw);
+  margin: 0 auto;
+  color: var(--ink-muted);
+  font-size: var(--fs-16);
+  line-height: 1.65;
+}
+
 .af-hint {
   margin: var(--space-4) 0 0;
   color: var(--ink-subtle);

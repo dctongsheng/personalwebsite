@@ -219,6 +219,7 @@ export default function SiteNav() {
 
   const current = i18n.resolvedLanguage ?? i18n.language;
   const switchLocale = async (code: Locale) => {
+    document.cookie = `koim_locale=${code}; Path=/; Max-Age=31536000; SameSite=Lax`;
     // 別的語系的字串用到才載（i18n/start-i18n 的 loadLocale）：先載好、交給外殼這個實例，
     // 不然外殼換過去的那一下拿不到字，會先閃回預設語系。滑到按鈕上就開始載，點下去時多半已經在了
     if (!i18n.hasResourceBundle(code, 'common')) i18n.addResourceBundle(code, 'common', await loadLocale(code));

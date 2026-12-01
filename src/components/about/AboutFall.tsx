@@ -6,6 +6,7 @@ import { defaultLocale } from '@/lib/locales';
 import { useTranslation } from 'react-i18next';
 import { useAboutContent } from '@/data/pageContent';
 import { useSiteConfig } from '@/data/siteConfig';
+import { descriptionIn } from '@/lib/siteIdentity';
 import { pickText } from '@/lib/i18nText';
 import OwnerFillHint from '@/components/common/OwnerFillHint';
 import { usePageTransition } from '@/hooks/usePageTransition';
@@ -62,7 +63,8 @@ export default function AboutFall() {
   const lang = i18n.resolvedLanguage ?? defaultLocale();
   // 每一年、技能、經歷、地心那一句都是站長填的（後台「頁面」或 MCP）；沒填的區塊整塊不出現
   const about = useAboutContent();
-  const { description } = useSiteConfig();
+  const config = useSiteConfig();
+  const introduction = descriptionIn(config, 'about', lang);
   const zh = lang.startsWith('zh');
   // 期間寫成「2025/7 — Now」；這一頁不用破折號，中文介面也把 Now 換成「現在」
   const period = (p: string) => p.replace(' — ', ' ～ ').replace('Now', zh ? '現在' : 'Now');
@@ -274,6 +276,7 @@ export default function AboutFall() {
             {titleStop}
           </span>
         </h1>
+        {introduction && <p className="af-intro">{introduction}</p>}
         <p className="af-hint">{t('aboutFall.hint')}</p>
       </header>
 
@@ -303,7 +306,7 @@ export default function AboutFall() {
           </p>
         ) : (
           // 沒有「現在」那一章（含還沒填）：落地處放站台的一句話介紹
-          description && <p className="af-now">{description}</p>
+          config.description && <p className="af-now">{config.description}</p>
         )}
       </section>
 

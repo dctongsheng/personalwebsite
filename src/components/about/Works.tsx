@@ -6,6 +6,8 @@ import { useEffect, useMemo, useRef } from 'react';
 import { defaultLocale } from '@/lib/locales';
 import { useTranslation } from 'react-i18next';
 import { statsOf, useWorkEntries, useWorkStats } from '@/data/works';
+import { useSiteConfig } from '@/data/siteConfig';
+import { descriptionIn } from '@/lib/siteIdentity';
 import OwnerFillHint from '@/components/common/OwnerFillHint';
 import { usePageTransition } from '@/hooks/usePageTransition';
 import { parseServerDate } from '@/lib/serverDate';
@@ -34,6 +36,7 @@ const easeIn = (t: number) => t * t;
 export default function Works() {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage ?? defaultLocale();
+  const introduction = descriptionIn(useSiteConfig(), 'works', lang) ?? t('works.subtitle');
   // 清單是站長填的（後台「頁面」或 MCP）；數據：GitHub 有就用 GitHub 的，沒有（私有 repo、沒設 token）就用最後量到的
   const entries = useWorkEntries();
   const live = useWorkStats(entries);
@@ -221,7 +224,7 @@ export default function Works() {
           <h1>{t('works.title')}</h1>
           {!sameTitle(t('works.title'), 'Works') && <span className="wk-latin">Works</span>}
         </div>
-        <p>{t('works.subtitle')}</p>
+        <p>{introduction}</p>
       </header>
 
       <div className="wk-spiral" ref={boxRef}>

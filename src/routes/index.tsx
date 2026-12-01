@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 import { getCookie, getRequestHeader } from '@tanstack/react-start/server';
-import { buildAlternateLinks, localeFromPrefix, pickLocaleFromAcceptLanguage } from '@/i18n/start-i18n';
+import { buildAlternateLinks, localeFromPrefix } from '@/i18n/start-i18n';
 import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { isBotUserAgent } from '../lib/bot';
 import { defaultLocale, prefixOf, type Locale } from '../lib/locales';
@@ -10,20 +10,16 @@ import { prefetchPageContent } from '@/data/pageContent';
 import { siteJsonLd } from '@/seo/seoMeta';
 import { seoMetaFor } from '@/seo/pageSeo';
 
-// server-only:讀 UA / cookie / Accept-Language → 決定首頁要導向哪個 locale。
+// 首訪使用站台語系；讀者明確選過其他語言時才導向。
 // 包在 createServerFn 裡,server-only 的 header API 才不會被打進 client bundle。
 const detectLocale = createServerFn({ method: 'GET' }).handler((): Locale => {
-  // bot 不導 → 讓爬蟲停在預設 zh-TW,各語言交給 hreflang 索引。
+  // 爬蟲停在正規首頁，各語言交給 hreflang 索引。
   if (isBotUserAgent(getRequestHeader('user-agent'))) return defaultLocale();
-  // 使用者選過語言(cookie)優先;否則用瀏覽器 Accept-Language。
   const cookieRaw = getCookie('koim_locale');
-  return (
-    (cookieRaw ? localeFromPrefix(cookieRaw) : null) ??
-    pickLocaleFromAcceptLanguage(getRequestHeader('accept-language'))
-  );
+  return (cookieRaw ? localeFromPrefix(cookieRaw) : null) ?? defaultLocale();
 });
 
-// 預設語言(zh-TW)無前綴首頁 +「依 Accept-Language 自動導向」入口。
+// 預設語言的首頁不帶前綴。
 // `/` 不進 prerender(見 vite.config.start.ts 的 filter)→ 每次請求都在 server 跑 beforeLoad。
 export const Route = createFileRoute('/')({
   head: () => ({

@@ -40,6 +40,7 @@ import { attachLabels, canvasHost, setLabelShow, subscribeCanvasHost } from '@/s
 import { after, type Pt } from '@/store/pageTransition';
 import FoldIndex from '@/components/common/FoldIndex';
 import { useFoldPose } from '@/hooks/useFoldPose';
+import { descriptionIn } from '@/lib/siteIdentity';
 import { usePageTransition } from '@/hooks/usePageTransition';
 import './HomeOrbit.css';
 
@@ -82,7 +83,9 @@ export default function HomeOrbit() {
   const indexRef = useRef<(HTMLLIElement | null)[]>([]);
   // 開著的主要分區，由內到外對應土星的軌道：關掉一個，最外圈那條收起來、後面的往內遞補（見 starfieldGpu 的 setSections）
   const main = useEnabledSections(MAIN_SECTIONS);
-  const { author } = useSiteConfig();
+  const config = useSiteConfig();
+  const { author } = config;
+  const introduction = descriptionIn(config, 'home', locale) ?? config.description;
   // 作品：照建立時間由新到舊（用最後量到的數字，首頁不等 GitHub）
   const works = useWorkEntries();
   const newestWorks = [...works]
@@ -513,7 +516,7 @@ export default function HomeOrbit() {
         tagsRef.current[i] = el;
       }}
     >
-      {s.caps}
+      {locale === 'en' ? s.caps : t(`siteNav.${s.key}`)}
     </LocaleLink>
   ));
 
@@ -523,9 +526,16 @@ export default function HomeOrbit() {
       className={`horbit${flat ? ' is-flat' : ''}${folded && !flat ? ' is-folded' : ''}${drawn && !flat ? ' is-drawn' : ''}`}
       aria-labelledby="horbit-title"
     >
-      <h1 id="horbit-title" className="sr-only">
-        {t('home.orbit.title', { author })}
-      </h1>
+      {introduction ? (
+        <header className="horbit-intro">
+          <h1 id="horbit-title">{author}</h1>
+          <p>{introduction}</p>
+        </header>
+      ) : (
+        <h1 id="horbit-title" className="sr-only">
+          {t('home.orbit.title', { author })}
+        </h1>
+      )}
       <nav className="horbit-labels" aria-labelledby="horbit-title">
         {host ? createPortal(cards, host) : cards}
         {drawn &&

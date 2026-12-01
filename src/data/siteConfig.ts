@@ -15,7 +15,7 @@ const FALLBACK: SiteConfig = {
   disabled_pages: [],
   email: '',
   github: '',
-  default_locale: 'zh-TW',
+  default_locale: 'zh-CN',
   locales: ['zh-TW', 'zh-CN', 'en', 'ja', 'ko'],
   theme: 'saturn',
   theme_switch: true,

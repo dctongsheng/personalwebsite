@@ -87,6 +87,8 @@ function devApiProxy(): Plugin {
     'POST /init/claim',
     'POST /auth/github/callback',
     'PUT /admin/site/config',
+    'PUT /admin/pages/about',
+    'PUT /admin/pages/works',
   ]);
   return {
     name: 'koimsurai:dev-api-proxy',
