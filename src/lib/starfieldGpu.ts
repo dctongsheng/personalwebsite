@@ -1350,12 +1350,13 @@ export async function createStarfieldRunner(init: StarfieldInit): Promise<{
 
   // ── 效能自動降級 ──────────────────────────────────────────────
   // 能力偵測（沒有 WebGPU/WebGL 就不掛 3D）之外，還要處理「有 GPU 但跑很慢」的機器。
-  // 連續 3 秒太慢就降一級（減少星數 → 再降就關土星）；**不自動升回**，避免在門檻附近抖動。
+  // 連續 3 秒太慢就降一級：先減少星數，最低一級也降低背景與星光暈的解析度。
+  // 不自動升回，避免在門檻附近抖動。主星、軌道與衛星是首頁導覽，各級都保留。
   //
   // ⚠ 「太慢」看 GPU 時間（timestamp query），不看 fps。fps 量的是「畫面多久交付一次」，
   //   不是「這一幀多貴」——瀏覽器因為別的原因降低交付頻率時（省電模式、視窗被遮住、某些驅動與
   //   合成器的組合），fps 會掉到 20 而 GPU 其實閒著。實測在 RTX 5060 Ti 的 WebGPU 路徑上就這樣：
-  //   每幀固定 50.00ms，3 秒後被判成太慢，土星**永久**被關掉。
+  //   每幀固定 50.00ms，只看 fps 會誤判成 GPU 太慢。
   //   瀏覽器不給 timestamp（WebGL2 沒有 EXT_disjoint_timer_query_webgl2）時才退回看 fps。
   const SLOW_GPU_MS = 12;
   const LOW_FPS = 24;
@@ -1369,8 +1370,10 @@ export async function createStarfieldRunner(init: StarfieldInit): Promise<{
   const applyQuality = () => {
     const factor = QUALITY_FACTOR[quality] ?? 1;
     for (const l of layers) l.points.count = Math.max(1, Math.round(l.cfg.count * factor));
-    // 最低等級連土星也收掉（它是最貴的一塊）
-    saturn.group.visible = saturnVisible && quality < 2;
+    if (quality === QUALITY_FACTOR.length - 1) {
+      scenePass.setResolutionScale(0.5);
+      bloomPass.setResolutionScale(0.25);
+    }
   };
 
   let starsOn = true;
@@ -1569,8 +1572,7 @@ export async function createStarfieldRunner(init: StarfieldInit): Promise<{
         if (!visible) lensRadius.value = 0;
         darkDrawn = false;
         saturnAnimate = animate;
-        // 最低品質下即使呼叫顯示也不開（土星最貴）
-        saturn.group.visible = visible && quality < 2;
+        saturn.group.visible = visible;
       },
       setSatelliteGlow(glow) {
         markActive();

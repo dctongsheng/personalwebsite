@@ -8,6 +8,7 @@ import viteReact from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import path from 'node:path';
 import fs from 'node:fs';
+import { request as httpRequest } from 'node:http';
 import { createRequire } from 'node:module';
 
 /**
@@ -74,15 +75,45 @@ function copyMonacoAssets(): Plugin {
 /**
  * dev server 的 /api：瀏覽器打的 /api 轉給 BACKEND_URL（正式環境是 nginx 在轉）。
  * 不用 vite 的 server.proxy：Nitro 的開發中介層排在它前面，/api 會先被當成頁面回 404。
- * 只放讀取：拿線上後端預覽時，按讚、留言這類寫入不會真的寫進去
+ * 遠端預覽只放讀取；本機初次設定另需登入、驗設定碼、認領與儲存站台設定。
  */
 function devApiProxy(): Plugin {
   const target = process.env.BACKEND_URL ?? 'http://127.0.0.1:3009';
+  const backend = new URL(target);
+  const loopbackHosts = new Set(['localhost', '127.0.0.1', '[::1]']);
+  const localBackend = backend.protocol === 'http:' && loopbackHosts.has(backend.hostname);
+  const setupWrites = new Set([
+    'POST /init/check',
+    'POST /init/claim',
+    'POST /auth/github/callback',
+    'PUT /admin/site/config',
+  ]);
   return {
     name: 'koimsurai:dev-api-proxy',
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use('/api', (req, res, next) => {
+        const route = (req.url ?? '').split('?')[0];
+        const host = req.headers.host ?? '';
+        const localClient = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress ?? '');
+        const localHost = /^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(host);
+        const setupWrite = setupWrites.has(`${req.method} ${route}`) && req.headers.origin === `http://${host}`;
+        const currentUser = req.method === 'GET' && route === '/auth/me';
+        if (localBackend && localClient && localHost && (setupWrite || currentUser)) {
+          const headers: Record<string, string> = { accept: 'application/json' };
+          if (req.headers.authorization) headers.authorization = req.headers.authorization;
+          if (req.headers['content-type']) headers['content-type'] = req.headers['content-type'];
+          const upstream = httpRequest(`${target}/api${route}`, { method: req.method, headers }, (response) => {
+            res.statusCode = response.statusCode ?? 502;
+            if (response.headers['content-type']) res.setHeader('content-type', response.headers['content-type']);
+            res.setHeader('cache-control', 'no-store');
+            response.on('error', (err) => res.destroy(err)).pipe(res);
+          });
+          upstream.on('error', next);
+          res.on('close', () => upstream.destroy());
+          req.pipe(upstream);
+          return;
+        }
         if (req.method !== 'GET' && req.method !== 'HEAD') {
           res.statusCode = 405;
           res.end();

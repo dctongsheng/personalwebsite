@@ -175,7 +175,9 @@ export default function InitWizard() {
         body: JSON.stringify(draft),
       });
       if (!res.ok) {
-        setError(apiErrorText(await res.json().catch(() => ({})), t, 'errors', t('init.networkError')));
+        setError(
+          apiErrorText(await res.json().catch(() => ({})), t, 'errors', t('common.saveFailed', { status: res.status })),
+        );
         return;
       }
       await queryClient.invalidateQueries({ queryKey: siteConfigQueryOptions.queryKey });
